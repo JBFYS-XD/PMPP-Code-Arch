@@ -15,7 +15,7 @@
 __constant__ float atoms[CHUNK_SIZE * 4];
 
 __global__ void cenergy_Kernel(float* energygrid, dim3 grid, float gridspacing, float z, int numatoms) {
-    int i = blockDim.x * blockIdx.x * 4 + threadIdx.x;
+    int i = (blockDim.x * blockIdx.x + threadIdx.x) * 4;
     int j = blockDim.y * blockIdx.y + threadIdx.y;
     int atomsarrdim = numatoms * 4;
     
